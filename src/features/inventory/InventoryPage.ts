@@ -1,5 +1,5 @@
 import { Locator, Page } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BasePage } from '@core/BasePage';
 
 export class InventoryPage extends BasePage {
   readonly path = '/inventory.html';
@@ -10,6 +10,7 @@ export class InventoryPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
+    // These elements are plain <span>/<div>s with no role: use test ids.
     this.pageTitle = page.getByTestId('title');
     this.items = page.getByTestId('inventory-item');
     this.cartBadge = page.getByTestId('shopping-cart-badge');

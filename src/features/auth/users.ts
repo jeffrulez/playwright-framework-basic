@@ -1,4 +1,4 @@
-import { env } from '../utils/env';
+import { env } from '@core/env';
 
 export const users = {
   standard: { username: env.USERNAME, password: env.PASSWORD },
