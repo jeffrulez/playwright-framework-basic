@@ -9,10 +9,9 @@
     "resolveJsonModule": true,
     "noEmit": true,
     "paths": {
-      "@pages/*": ["./src/pages/*"],
-      "@fixtures/*": ["./src/fixtures/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@data/*": ["./src/data/*"]
+      "@core/*": ["./src/core/*"],
+      "@features/*": ["./src/features/*"],
+      "@fixtures": ["./src/fixtures.ts"]
     },
     "types": ["node"]
   },

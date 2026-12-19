@@ -1,5 +1,5 @@
 import { Locator, Page } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BasePage } from '@core/BasePage';
 
 export class LoginPage extends BasePage {
   readonly path = '/';
@@ -11,9 +11,11 @@ export class LoginPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.usernameInput = page.getByTestId('username');
-    this.passwordInput = page.getByTestId('password');
-    this.loginButton = page.getByTestId('login-button');
+    // The inputs have no <label>, so placeholder is the most user-facing option.
+    this.usernameInput = page.getByPlaceholder('Username');
+    this.passwordInput = page.getByPlaceholder('Password');
+    this.loginButton = page.getByRole('button', { name: 'Login' });
+    // No role or accessible name to target: fall back to the test id.
     this.errorMessage = page.getByTestId('error');
   }
 
